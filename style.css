@@ -1,0 +1,153 @@
+:root {
+  --bg-top: #8fd3ff;
+  --bg-bottom: #fff4cf;
+  --panel: rgba(255, 252, 245, 0.8);
+  --panel-border: rgba(112, 83, 34, 0.15);
+  --text: #5a3d1e;
+  --accent: #f47c87;
+  --accent-strong: #dd546f;
+  --shadow: rgba(118, 89, 31, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Trebuchet MS", "Gill Sans", sans-serif;
+  color: var(--text);
+}
+
+body {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.7), transparent 35%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+  padding: 18px;
+}
+
+.app {
+  width: min(100%, 960px);
+}
+
+.game-shell {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 28px;
+  box-shadow: 0 22px 60px var(--shadow);
+  backdrop-filter: blur(10px);
+  padding: 16px;
+}
+
+.hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  line-height: 1;
+}
+
+.brand p {
+  margin: 6px 0 0;
+  font-size: 0.98rem;
+}
+
+.scoreboard {
+  display: flex;
+  gap: 10px;
+}
+
+.scoreboard div {
+  min-width: 88px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(112, 83, 34, 0.12);
+  border-radius: 18px;
+  padding: 10px 14px;
+  text-align: center;
+}
+
+.label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(90, 61, 30, 0.75);
+}
+
+.scoreboard strong {
+  font-size: 1.5rem;
+}
+
+.canvas-wrap {
+  position: relative;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #8ad7ff 0%, #e5fbff 65%, #a9dd77 65%, #85c75c 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+  touch-action: manipulation;
+}
+
+.overlay-copy {
+  position: absolute;
+  inset: auto 0 18px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  padding: 0 16px;
+}
+
+#status-line {
+  margin: 0;
+  background: rgba(255, 250, 240, 0.8);
+  border: 1px solid rgba(112, 83, 34, 0.12);
+  border-radius: 999px;
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 0.92rem;
+  box-shadow: 0 10px 30px rgba(118, 89, 31, 0.1);
+}
+
+@media (max-width: 680px) {
+  body {
+    padding: 10px;
+  }
+
+  .game-shell {
+    padding: 12px;
+    border-radius: 20px;
+  }
+
+  .hud-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .scoreboard {
+    justify-content: space-between;
+  }
+
+  .scoreboard div {
+    flex: 1;
+  }
+
+  .brand p,
+  #status-line {
+    font-size: 0.88rem;
+  }
+}
